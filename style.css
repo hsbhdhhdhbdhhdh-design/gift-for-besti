@@ -1,0 +1,71 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    overflow: hidden;
+    background: #000;
+    font-family: Arial, sans-serif;
+}
+
+canvas{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+/* ==================================
+    Gift For Bestie Title Style
+================================== */
+.title{
+    position: absolute;
+    top: 30px;
+    width: 100%;
+    text-align: center;
+    font-size: 45px;
+    font-weight: bold;
+    z-index: 100;
+    
+    /* All animations are combined here */
+    animation: 
+        glow 2s infinite alternate,
+        floatText 3s ease-in-out infinite,
+        colorChange 5s linear infinite;
+}
+
+/* Glowing Effect */
+@keyframes glow{
+    from{
+        text-shadow:
+            0 0 10px #ff4d6d,
+            0 0 20px #ff4d6d;
+    }
+    to{
+        text-shadow:
+            0 0 20px #ff4d6d,
+            0 0 40px #ff4d6d,
+            0 0 80px #ff4d6d;
+    }
+}
+
+/* Floating Effect */
+@keyframes floatText{
+    0%, 100%{
+        transform: translateY(0px);
+    }
+    50%{
+        transform: translateY(-12px);
+    }
+}
+
+/* Color Change Effect */
+@keyframes colorChange{
+    0%, 100%{ color: #ff3366; }
+    25%{ color: #ff66cc; }
+    50%{ color: #ffffff; }
+    75%{ color: #ff99cc; }
+}
